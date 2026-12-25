@@ -121,7 +121,10 @@ def test_wake_reaches_the_callback(plugin):
     assert plugin.woke == [True]
 
 
-@pytest.mark.parametrize("text", ["not json", "[1, 2]", json.dumps({"event": "keyUp", "context": "nobody"})], '{"event": "keyUp", "context": ["c"]}']
+@pytest.mark.parametrize(
+    "text",
+    ["not json", "[1, 2]", '{"event": "keyUp", "context": "nobody"}', '{"event": "keyUp", "context": ["c"]}'],
+)
 def test_bad_or_stray_messages_are_ignored(plugin, text):
     plugin.handle(text)
 
