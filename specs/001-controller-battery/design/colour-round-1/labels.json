@@ -1,0 +1,50 @@
+[
+  {
+    "label": "A",
+    "file": "../../../../design/colour/filled-controller-mono.svg"
+  },
+  {
+    "label": "B",
+    "file": "../../../../design/colour/filled-controller-flat.svg"
+  },
+  {
+    "label": "C",
+    "file": "../../../../design/colour/filled-controller-duotone.svg"
+  },
+  {
+    "label": "D",
+    "file": "../../../../design/colour/filled-controller-gradient.svg"
+  },
+  {
+    "label": "E",
+    "file": "../../../../design/colour/filled-controller-pastel.svg"
+  },
+  {
+    "label": "F",
+    "file": "../../../../design/colour/filled-controller-neon.svg"
+  },
+  {
+    "label": "G",
+    "file": "../../../../design/colour/filled-battery-mono.svg"
+  },
+  {
+    "label": "H",
+    "file": "../../../../design/colour/filled-battery-flat.svg"
+  },
+  {
+    "label": "I",
+    "file": "../../../../design/colour/filled-battery-duotone.svg"
+  },
+  {
+    "label": "J",
+    "file": "../../../../design/colour/filled-battery-gradient.svg"
+  },
+  {
+    "label": "K",
+    "file": "../../../../design/colour/filled-battery-pastel.svg"
+  },
+  {
+    "label": "L",
+    "file": "../../../../design/colour/filled-battery-neon.svg"
+  }
+]
