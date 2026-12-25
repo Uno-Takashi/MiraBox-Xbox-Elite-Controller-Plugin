@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-25
 
-**Status**: Draft (waiting for the user's confirmation)
+**Status**: Confirmed 2026-12-25 (without a charging display, the user's decision)
 
 **Input**: User description: "Show the charging status and so on of my Xbox Elite controller, connected over Bluetooth,
 on the Stream Dock control bar, the same way as the other plugins."
@@ -29,28 +29,13 @@ simulator through its states and check each picture.
 1. **Given** a connected controller at 93 %, **When** the knob appears, **Then** it shows 93 % and "connected".
 2. **Given** the level changes to 92 %, **When** the operating system reports it, **Then** the knob shows 92 %.
 3. **Given** a connected controller, **When** it switches off or goes to sleep, **Then** the knob shows it as off with
-   the last known percentage dimmed, never as a current reading.
+   the last known percentage dimmed and the time of the last connection, never as a current reading.
 4. **Given** no level has ever been reported, **When** the knob appears, **Then** it shows `--`, not 0 %.
 5. **Given** the level is at or below the low limit, **Then** the gauge shows the low state.
 
 ---
 
-### User Story 2 - Charging (Priority: P2)
-
-The user sees whether the controller is charging while it stays on Bluetooth.
-
-**Why this priority**: the user named it, but it depends on what the controller reports.
-
-**Independent Test**: the simulator starts and stops charging; check the picture for each.
-
-**Acceptance Scenarios**:
-
-1. **Given** a connected controller, **When** it is put on its charger, **Then** [NEEDS CLARIFICATION: the controller
-   reports no charging flag over Bluetooth; what the display may say depends on the device check in research.md].
-
----
-
-### User Story 3 - The same on a key (Priority: P3)
+### User Story 2 - The same on a key (Priority: P2)
 
 The user places the same display on a key (144x144); releasing the key reads the state again.
 
@@ -69,7 +54,8 @@ The user places the same display on a key (144x144); releasing the key reads the
 - The same controller paired twice in the past: only the present pairing is shown.
 - Several controllers: each control follows the first connected one, or the one chosen for it.
 - Several controls showing one controller: its state is read once for all of them.
-- The controller connected by cable or by the Xbox wireless adapter: [to be stated after the feasibility check].
+- The controller connected by cable or by the Xbox wireless adapter: not covered; only the Bluetooth connection is read,
+  so the controller is shown as off.
 - A failed read: the last value stays, marked old; the plugin keeps trying.
 
 ## Requirements *(mandatory)*
@@ -87,6 +73,7 @@ The user places the same display on a key (144x144); releasing the key reads the
 - **FR-007**: Mono MUST be the default theme, with a colour theme as a setting.
 - **FR-008**: Tests MUST NOT touch a real controller and MUST be written before the code.
 - **FR-009**: The README MUST say the plugin is unofficial.
+- **FR-010**: The plugin MUST NOT claim to know whether the controller is charging; the README MUST say so.
 
 ### Key Entities
 
@@ -112,5 +99,6 @@ The user places the same display on a key (144x144); releasing the key reads the
 
 ### Out of Scope
 
+- A charging mark: the controller reports no charging state over Bluetooth (see research.md).
 - Anything that changes the controller: vibration, light, profiles, button mapping, firmware, pairing, power.
 - The battery of other Bluetooth devices.

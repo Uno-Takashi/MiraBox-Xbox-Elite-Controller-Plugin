@@ -2,11 +2,10 @@
 
 ## Feasibility verdict
 
-- **Decision**: proposed "go with limits"; waiting for the user.
+- **Decision**: go, without a charging display (the user, 2026-12-25).
 - **Rationale**: the percentage and the connection state can be read on Windows with documented property functions,
   without talking to the controller.
-- Limits: no charging flag and no profile number were found in the standard interfaces; the percentage can stay at
-  100 % after charging.
+- Limits: no charging state and no profile number were found; the percentage can stay at 100 % after charging.
 
 ## Summary
 
@@ -35,9 +34,31 @@
 ## Undocumented vendor service (not used)
 
 Service `00000001-5f60-4c4f-9c83-a7953298d40d` has four readable values. They were read during the check only. In one
-idle recording, a counter rose about once a minute; no value could be tied to charging, because the times of the
-charger changes were not known. One value contains the paired computer's Bluetooth address, and one is writable and
+idle recording, a counter rose about once a minute. One value contains the paired computer's Bluetooth address, and one is writable and
 looks like the profile configuration (unverified). The plugin does not use this service.
+
+### Charging test (2026-12-25, read every 5 s, the user connected and removed a charger)
+
+Value `0002` (654 bytes) reads as 109 records of a 16-bit number and a 32-bit value, refreshed about once a minute.
+
+| Charger (time given by the user) | Records that changed near it |
+|---|---|
+| connected 22:55 (*) | 16, 97, 101 at 22:55:56 |
+| removed 23:04 (*) | 64, 74, 219, 222, 223 at 23:04:58 |
+| connected 23:20 | 16, 97, 101 at 23:20:20, together with many others: the controller had just reconnected |
+| removed 23:22 | 64, 74, 218, 219, 222, 223 and others at 23:22:48 |
+| connected 23:33 | 16, 97, 101 at 23:33:46 |
+| removed 23:36 | none of the removal records by 23:38:31, when the recording was read for the last time |
+
+(*) These two times were offered to the user as a choice after the recording was read, so they are weaker evidence.
+
+- Records 16, 97 and 101 rose at each of three connections and at no other time in these recordings: they look like
+  counters of charger connections. The removal records changed at two of three removals.
+- They count events. No value read here changed while charging and went back afterwards, so the plugin could not know
+  the state at start-up, and a missed removal would leave a charging mark on. **Not used.**
+- Record 5 was first taken for charging minutes. It changes every ten minutes after a connection, so it is not.
+- Battery Level, the PnP properties, XInput and `Windows.Gaming.Input` showed no charging state. In the second test the
+  last one stayed "Discharging" through both connections.
 
 ## Sources
 
