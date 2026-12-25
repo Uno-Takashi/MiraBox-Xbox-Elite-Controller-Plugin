@@ -1,0 +1,44 @@
+{
+  "Name": "Xbox Elite Controller",
+  "Version": "0.1.0",
+  "Author": "Uno-Takashi",
+  "Description": "Unofficial: shows the battery of an Xbox Elite controller connected over Bluetooth on keys and N4 Pro knobs. Read-only. Not affiliated with Microsoft or MiraBox.",
+  "URL": "https://github.com/Uno-Takashi/MiraBox-Xbox-Elite-Controller-Plugin",
+  "Icon": "static/img/plugin.png",
+  "Category": "Xbox Elite Controller",
+  "CategoryIcon": "static/img/category.png",
+  "CodePath": "xbox-elite-controller.exe",
+  "CodePathWin": "xbox-elite-controller.exe",
+  "CodePathMac": "xbox-elite-controller",
+  "SDKVersion": 3,
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "11"
+    }
+  ],
+  "Actions": [
+    {
+      "UUID": "com.unotakashi.xbox-elite-controller.battery",
+      "Name": "Controller battery",
+      "Tooltip": "The controller's battery and whether it is on. Press to read it again; turn the knob to choose between several controllers.",
+      "Icon": "static/img/icon-battery.png",
+      "States": [
+        {
+          "Image": "static/img/key-battery.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Knob"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
