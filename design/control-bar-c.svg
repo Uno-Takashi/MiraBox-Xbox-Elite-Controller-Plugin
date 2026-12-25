@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+<rect width="176" height="112" fill="{{bg}}"/>
+<g transform="translate(6 8) scale(0.5)" color="{{valueColor}}"><path fill="currentColor" fill-rule="evenodd" d="M46 36 H98 C112 36 119 46 122 62 L130 96 C133 112 117 119 107 109 L93 94 H51 L37 109 C27 119 11 112 14 96 L22 62 C25 46 32 36 46 36 Z M37 60 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M92 49 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M92 71 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M81 60 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M103 60 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z"/><circle class="accent" fill="currentColor" cx="48" cy="60" r="5"/></g>
+<text x="163" y="54" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="34" fill="{{valueColor}}" text-anchor="end">{{percent}}</text>
+<rect x="90" y="66" width="73" height="8" rx="4" fill="{{dim}}"/>{{^stale}}<rect x="90" y="66" width="{{gaugeC}}" height="8" rx="4" fill="{{tone}}"/>{{/stale}}{{#stale}}<rect x="90" y="66" width="{{gaugeC}}" height="8" rx="4" fill="{{valueColor}}"/>{{/stale}}
+<text x="14" y="99" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="14" fill="{{fg}}">{{label}}</text>
+<text x="163" y="99" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="{{tone}}" text-anchor="end">{{caption}}</text>
+{{#several}}<circle cx="148" cy="14" r="3" fill="{{fg}}"/><circle cx="159" cy="14" r="3" fill="{{dim}}"/>{{/several}}
+</svg>

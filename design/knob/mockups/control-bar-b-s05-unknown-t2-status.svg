@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+<rect width="176" height="112" fill="#000000"/>
+<text x="14" y="28" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" fill="#ffffff">ELITE 2</text>
+<rect x="15" y="42" width="66" height="34" rx="6" fill="none" stroke="#8a8a8a" stroke-width="3"/><rect x="84" y="52" width="5" height="14" rx="2" fill="#8a8a8a"/><rect x="20" y="47" width="0" height="24" rx="2" fill="#8a8a8a"/>
+<text x="163" y="72" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="32" fill="#6a6a6a" text-anchor="end">--</text>
+<text x="14" y="99" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#8a8a8a">ON</text>
+
+</svg>

@@ -1,0 +1,34 @@
+[
+  {
+    "label": "A",
+    "file": "../../../../design/icons/controller/outline-controller.svg"
+  },
+  {
+    "label": "B",
+    "file": "../../../../design/icons/controller/rounded-controller.svg"
+  },
+  {
+    "label": "C",
+    "file": "../../../../design/icons/controller/filled-controller.svg"
+  },
+  {
+    "label": "D",
+    "file": "../../../../design/icons/controller/geometric-controller.svg"
+  },
+  {
+    "label": "E",
+    "file": "../../../../design/icons/battery/outline-battery.svg"
+  },
+  {
+    "label": "F",
+    "file": "../../../../design/icons/battery/rounded-battery.svg"
+  },
+  {
+    "label": "G",
+    "file": "../../../../design/icons/battery/filled-battery.svg"
+  },
+  {
+    "label": "H",
+    "file": "../../../../design/icons/battery/geometric-battery.svg"
+  }
+]

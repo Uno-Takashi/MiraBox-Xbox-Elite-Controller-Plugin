@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+<rect width="176" height="112" fill="{{bg}}"/>
+<text x="14" y="28" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" fill="{{fg}}">{{label}}</text>
+<text x="162" y="28" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="{{tone}}" text-anchor="end">{{caption}}</text>
+<text x="12" y="74" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="40" fill="{{valueColor}}">{{percent}}</text>
+<rect x="14" y="86" width="148" height="10" rx="5" fill="{{dim}}"/>{{^stale}}<rect x="14" y="86" width="{{gaugeA}}" height="10" rx="5" fill="{{tone}}"/>{{/stale}}{{#stale}}<rect x="14" y="86" width="{{gaugeA}}" height="10" rx="5" fill="{{valueColor}}"/>{{/stale}}
+{{#several}}<circle cx="140" cy="64" r="3" fill="{{fg}}"/><circle cx="151" cy="64" r="3" fill="{{dim}}"/>{{/several}}
+</svg>

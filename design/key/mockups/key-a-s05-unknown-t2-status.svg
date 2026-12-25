@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+<rect width="144" height="144" fill="#000000"/>
+<g transform="translate(36 2) scale(0.5)" color="#6a6a6a"><path fill="currentColor" fill-rule="evenodd" d="M46 36 H98 C112 36 119 46 122 62 L130 96 C133 112 117 119 107 109 L93 94 H51 L37 109 C27 119 11 112 14 96 L22 62 C25 46 32 36 46 36 Z M37 60 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0 Z M92 49 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M92 71 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M81 60 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M103 60 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z"/><circle class="accent" fill="currentColor" cx="48" cy="60" r="5"/></g>
+<text x="72" y="100" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="34" fill="#6a6a6a" text-anchor="middle">--</text>
+<rect x="20" y="110" width="104" height="8" rx="4" fill="#3c3c3c"/><rect x="20" y="110" width="0" height="8" rx="4" fill="#8a8a8a"/>
+<text x="72" y="135" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#8a8a8a" text-anchor="middle">ON</text>
+</svg>
