@@ -61,7 +61,7 @@ On Windows the plugin reads every 2 seconds while a control is visible, on macOS
 
 1. Download `com.unotakashi.xbox-elite-controller.sdPlugin.zip` and `SHA256SUMS.txt` from the
    [latest release](https://github.com/Uno-Takashi/MiraBox-Xbox-Elite-Controller-Plugin/releases/latest) and check the zip
-   against `SHA256SUMS.txt`. While there is no release, or to try unreleased changes, take the zip from the
+   against `SHA256SUMS.txt`. To try unreleased changes, take the zip from the
    `release-files` artifact of a CI run, or build it yourself ([docs/development.md](docs/development.md), "Building").
 2. **Quit MiraBox Stream Dock completely** (right-click its tray icon, Quit): it keeps running in the background
    otherwise.
