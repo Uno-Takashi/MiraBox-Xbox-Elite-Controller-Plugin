@@ -32,7 +32,7 @@ controller): `device_connected` / `device_not_connected` lists, `device_vendorID
 
 | Condition | What the plugin does |
 |---|---|
-| a property is absent or has another type | that value is unknown |
+| a property is absent or has another type | that value is unknown; an unknown connection is shown as `error`, never as off |
 | the device list cannot be read, or the command fails | the read failed: state `error`, tried again at the next pass |
 | another operating system | state `none`, one line in the log |
 

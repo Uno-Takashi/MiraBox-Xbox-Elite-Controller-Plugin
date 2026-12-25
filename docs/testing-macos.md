@@ -45,7 +45,7 @@ The plugin reads every 30 seconds on macOS, and at once on a press.
 | 1 | Open Stream Dock's action list | an **Xbox Elite Controller** category with one action, Controller battery, with its icon; no Terminal window opened when Stream Dock started |
 | 2 | Connect the controller, drag the action onto a knob | within a few seconds the control bar shows ELITE 2 (XBOX or XBOX ONE for the others), ON, and the percentage macOS reports, or `--` if macOS reports none |
 | 3 | Drag the action onto a key | the same reading on the key |
-| 4 | Switch the controller off (hold the Xbox button), wait 30 seconds or press the knob | the picture is grey and says OFF (without a time on macOS) |
+| 4 | Switch the controller off (hold the Xbox button), wait 30 seconds or press the knob | the picture is grey and says OFF, without a time on macOS, and with `--` if macOS lists no level for a controller that is off |
 | 5 | Switch the controller on, press the knob | ON and the percentage again |
 | 6 | Turn the knob | with one controller nothing changes; with several, the next one is shown, with a dot for each at the top right |
 | 7 | Open the settings of the knob | Controller lists the paired controllers with (on) or (off); Look offers White, Colour when the battery is low and Green |
@@ -72,7 +72,7 @@ Open an issue (the "Bug report or platform report" form) with:
 - the Mac model, macOS version, Stream Dock version and device;
 - for each step above: OK or not OK, and what you saw (a photo of the device helps);
 - whether a Terminal window opened at any point;
-- the end of `plugin.log` (it holds the model, a short one-way id, the percentage and the state).
+- the end of `plugin.log` (it holds the model, the percentage and the state).
 
 ## Uninstall
 

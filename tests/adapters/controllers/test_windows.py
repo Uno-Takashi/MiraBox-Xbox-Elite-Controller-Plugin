@@ -93,7 +93,9 @@ def test_missing_and_strange_properties_are_unknown(dll):
     values[LAST_CHANGE] = (BYTE, b"\x01" * 600)  # does not fit the buffer
     assert read(dll)[0].last_change is None
     values[CONNECTED] = (BYTE, b"\xff")
-    assert read(dll)[0].connected is False
+    assert read(dll)[0].connected is None  # unknown, never "off"
+    del values[CONNECTED]
+    assert read(dll)[0].connected is None
     values[CONNECTED] = (BOOLEAN, b"\x00")
     assert read(dll)[0].connected is False
 

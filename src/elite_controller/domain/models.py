@@ -18,6 +18,7 @@ def model_name(vendor: str, product: str) -> str | None:
 
 
 def short_id(address: str) -> str:
-    """A one-way id of a Bluetooth address: settings and logs hold this, never the address."""
+    """Stands for a Bluetooth address in the settings. Not for logs or documents: who knows the maker's part of the
+    address can find the rest by trying."""
     plain = address.replace(":", "").replace("-", "").upper()
     return hashlib.sha256(plain.encode("ascii", "replace")).hexdigest()[:8]

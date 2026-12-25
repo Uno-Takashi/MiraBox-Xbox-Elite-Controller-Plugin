@@ -98,21 +98,20 @@ def test_long_texts_stay_apart_and_inside(label, caption, percent):
     image = render(model(label=label, caption=caption, percent=percent))
     for box in ((0, 0, 176, 4), (0, 106, 176, 112), (0, 0, 6, 112), (170, 0, 176, 112), (78, 24, 84, 58)):
         assert ink(image, box) == 0
-    columns = [ink(image, (x, 86, x + 1, 104)) > 0 for x in range(176)]
-    gaps, run = [], 0
-    for lit in columns[14:164]:
-        run = 0 if lit else run + 1
-        gaps.append(run)
-    assert max(gaps) >= 6  # the label and the caption do not touch
+    end = max(x for x in range(176) if ink(render(model(label=label, caption="")), (x, 86, x + 1, 104)))
+    start = min(x for x in range(176) if ink(render(model(label="", caption=caption)), (x, 86, x + 1, 104)))
+    assert ink(image, (start, 86, 176, 104)) and start - end >= 6  # the label and the caption do not touch
 
 
-def test_dots():
-    without = render(model())
-    two = render(model(dots=(2, 0)))
-    six = render(model(dots=(6, 5)))
-    top = (90, 8, 176, 20)
-    assert ink(without, top) == 0 and 0 < ink(two, top) < ink(six, top)
-    assert ink(render(model(dots=(2, None))), top) < ink(two, top) * 1.5
+DOTS = [160 - 11 * i for i in range(6)][::-1]
+
+
+@pytest.mark.parametrize(("count", "shown"), [(2, 0), (2, 1), (3, 1), (6, 5), (6, None)])
+def test_the_dot_of_the_shown_controller_is_bright(count, shown):
+    image = render(model(dots=(count, shown)))
+    for i, x in enumerate(DOTS[-count:]):
+        assert near(image.getpixel((x, 14)), "#ffffff" if i == shown else "#3c3c3c")
+    assert ink(render(model()), (90, 8, 176, 20)) == 0
 
 
 def test_only_ascii_is_drawn():

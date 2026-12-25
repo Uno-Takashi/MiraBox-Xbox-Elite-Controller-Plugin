@@ -61,7 +61,7 @@ jobs:
           | `SHA256SUMS.txt` | checksums |
 
           The macOS build is made and smoke-tested by CI (on simulated controllers) but not yet tested on a Mac: see
-          docs/testing-macos.md. Not affiliated with or endorsed by MiraBox.
+          docs/testing-macos.md. Not affiliated with or endorsed by Microsoft or MiraBox.
           NOTES
       - name: Publish the release
         env:

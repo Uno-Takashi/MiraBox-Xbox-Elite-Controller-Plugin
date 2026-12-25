@@ -11,7 +11,7 @@ from elite_controller.domain.reading import Controller
 
 TOKYO = dt.timezone(dt.timedelta(hours=9))
 NOW = dt.datetime(2026, 12, 25, 18, 0, tzinfo=TOKYO)
-AT_1307 = dt.datetime(2026, 12, 25, 4, 7, tzinfo=dt.UTC)  # 13:07 in Tokyo
+AT_1307 = dt.datetime(2026, 12, 25, 13, 7, tzinfo=TOKYO)
 
 
 def pad(connected=True, percent=93, last=AT_1307, id="aaaaaaaa", model="ELITE 2"):
@@ -47,11 +47,23 @@ def test_a_failed_read_keeps_the_last_percentage():
 
 
 def test_the_off_caption():
-    yesterday = dt.datetime(2026, 12, 24, 14, 59, tzinfo=dt.UTC)  # 23:59 the day before in Tokyo
-    today = dt.datetime(2026, 12, 24, 15, 1, tzinfo=dt.UTC)  # 00:01 today in Tokyo
+    yesterday = dt.datetime(2026, 12, 24, 23, 59, tzinfo=TOKYO)
+    today = dt.datetime(2026, 12, 25, 0, 1, tzinfo=TOKYO)
     assert show(pad(False, last=yesterday))["caption"] == "OFF 12-24"
     assert show(pad(False, last=today))["caption"] == "OFF 00:01"
     assert show(pad(False, last=None))["caption"] == "OFF"
+
+
+def test_the_off_caption_is_the_wall_clock_of_that_moment():
+    summer, winter = dt.timezone(dt.timedelta(hours=-4)), dt.timezone(dt.timedelta(hours=-5))
+    before = pad(False, last=dt.datetime(2026, 10, 31, 0, 30, tzinfo=summer))
+    now = dt.datetime(2026, 11, 10, 18, 0, tzinfo=winter)  # the clocks went back in between
+    assert present("Knob", Settings(), Snapshot((before,), False), now)["caption"] == "OFF 10-31"
+
+
+def test_an_unknown_connection_is_an_error_not_off():
+    model = show(pad(connected=None))
+    assert (model["state"], model["caption"], model["percent"]) == ("error", "READ ERR", 93)
 
 
 def test_loading_before_the_first_read():

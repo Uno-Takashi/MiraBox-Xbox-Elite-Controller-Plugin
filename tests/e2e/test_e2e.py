@@ -61,7 +61,12 @@ async def scenario(tmp: Path) -> tuple[Session, int]:
     def pair(*entries):
         new = tmp / "new.json"
         new.write_text(json.dumps("fail" if entries == ("fail",) else list(entries)), encoding="utf-8")
-        new.replace(pads)
+        for _ in range(50):  # Windows refuses while the plugin has the file open
+            try:
+                return new.replace(pads)
+            except PermissionError:
+                time.sleep(0.01)
+        raise AssertionError("the simulator's file could not be replaced")
 
     pair(ELITE)
     env = {**os.environ, "ELITE_CONTROLLER_SIMULATOR": str(pads), "PLUGIN_LOG_DIR": str(tmp / "logs")}

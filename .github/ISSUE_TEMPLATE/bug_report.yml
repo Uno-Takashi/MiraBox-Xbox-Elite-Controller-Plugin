@@ -30,5 +30,5 @@ body:
       description: >-
         The end of the plugin's logs/plugin.log (Windows:
         %APPDATA%\HotSpot\StreamDock\plugins\com.unotakashi.xbox-elite-controller.sdPlugin\logs\plugin.log). It holds the
-        model, a short one-way id, the percentage and the state, never the Bluetooth address.
+        model, the percentage and the state, never the Bluetooth address.
       render: text

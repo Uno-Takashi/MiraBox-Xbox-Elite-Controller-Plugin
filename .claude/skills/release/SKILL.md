@@ -34,7 +34,8 @@ Read [AGENTS.md](../../../AGENTS.md) first. Nothing public happens without the u
 ```bash
 git switch main && git pull --ff-only
 git tag -a vX.Y.Z -m vX.Y.Z && git push origin vX.Y.Z
-gh run watch $(gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+sleep 10   # until the run of this tag exists
+gh run watch $(gh run list --workflow release.yml --branch vX.Y.Z --limit 1 --json databaseId --jq '.[0].databaseId')
 ```
 
 The workflow runs the tests again, builds both binaries, smoke-tests them, packages one zip (it fails when the tag

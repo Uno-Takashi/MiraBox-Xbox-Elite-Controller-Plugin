@@ -220,7 +220,7 @@ class Plugin:
             log.error("a message from Stream Dock is not a JSON object")
             return
         event = data.get("event")
-        context = data.get("context")
+        context = data.get("context") if isinstance(data.get("context"), str) else None
         payload = data.get("payload") if isinstance(data.get("payload"), dict) else {}
         action = self.actions.get(context)
         try:

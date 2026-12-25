@@ -44,7 +44,7 @@ visible; pictures 144x144 and 176x112; the manifest is read only at start-up; AS
 | Principle | How the plan meets it |
 |---|---|
 | I. Read-only | The Windows adapter binds only the four `CM_Get_*` / `CM_Locate_*` functions of the contract, in one module; `tests/test_read_only.py` compares them with the contract and fails on any other native function. No Bluetooth, HID or GATT handle is opened. macOS runs one fixed `system_profiler` command. Tests use fakes; the simulator is chosen with `ELITE_CONTROLLER_SIMULATOR`. |
-| II. Nothing personal | The adapter turns the device address into a one-way 8-digit id before anything leaves it; logs hold that id, the model, the percentage and the state. `scripts/scan_public.py` runs before every push and in the tests. |
+| II. Nothing personal | The adapter turns the device address into a short hash before anything leaves it; only the settings hold it; logs hold the model, the percentage and the state. `scripts/scan_public.py` runs before every push and in the tests. |
 | III. Test-first | `tasks.md` puts tests before code; coverage gate 90 % (branch). |
 | IV. Clean Architecture | `src/elite_controller/{domain,application,adapters}` and `main.py`; `tests/test_architecture.py`; reads run on the monitor's thread. |
 | V. Honest states | off, unknown, none and error have their own pictures; no charging mark (FR-010); macOS marked "CI only". |

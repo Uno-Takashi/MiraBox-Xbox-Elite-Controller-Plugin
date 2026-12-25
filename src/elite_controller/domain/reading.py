@@ -14,18 +14,22 @@ CRITICAL = 10
 class Controller:
     id: str
     model: str
-    connected: bool
+    connected: bool | None  # None: the operating system does not say
     percent: int | None
-    last_change: dt.datetime | None  # the last connection or disconnection
+    last_change: dt.datetime | None  # the last connection or disconnection, in the local time of that moment
 
 
 def clean_percent(value: int | None) -> int | None:
     return value if value is not None and 0 <= value <= 100 else None
 
 
+def on_off(controller: Controller) -> str:
+    return "?" if controller.connected is None else "on" if controller.connected else "off"
+
+
 def _freshness(controller: Controller) -> tuple[bool, float]:
     changed = controller.last_change
-    return controller.connected, changed.timestamp() if changed else float("-inf")
+    return controller.connected is True, changed.timestamp() if changed else float("-inf")
 
 
 def freshest(controllers: Iterable[Controller]) -> Controller | None:
@@ -48,6 +52,8 @@ def state(controller: Controller | None, failed: bool) -> str:
         return "error"
     if controller is None:
         return "none"
+    if controller.connected is None:
+        return "error"
     if not controller.connected:
         return "off"
     if controller.percent is None:

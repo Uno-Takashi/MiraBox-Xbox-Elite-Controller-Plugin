@@ -1,8 +1,9 @@
 # Xbox Elite Controller for MiraBox Stream Dock
 
-An unofficial MiraBox Stream Dock plugin that shows the battery of an Xbox Elite Wireless Controller Series 2 connected
-over Bluetooth, on the N4 Pro's control bar and on keys: the percentage, a bar, and whether the controller is on or off.
-It only reads what the operating system already knows; it sends nothing to the controller.
+An unofficial plugin for MiraBox Stream Dock, not affiliated with or endorsed by Microsoft or MiraBox. It shows the
+battery of an Xbox Elite Wireless Controller Series 2 connected over Bluetooth, on the N4 Pro's control bar and on keys:
+the percentage, a bar, and whether the controller is on or off. It only reads what the operating system already knows; it
+sends nothing to the controller.
 
 ![The knob's picture at 93 %, 15 % and 4 % in the themes White, Colour when low and Green](docs/images/knob-themes.png)
 
@@ -23,10 +24,10 @@ On Windows the plugin reads every 2 seconds while a control is visible, on macOS
 |---|---|
 | `93%`, ON | connected, with the level the operating system reports |
 | LOW, VERY LOW | connected, at 20 % or less, at 10 % or less |
-| grey, OFF 13:07 | not connected over Bluetooth since 13:07 (or since a date: OFF 12-24), with the last known level |
+| grey, OFF 13:07 | not connected over Bluetooth since 13:07 (or since a date: OFF 12-24), with the last known level; macOS gives no time, and possibly no level |
 | `--`, ON | connected, but no level has been reported |
 | NOT FOUND | no known controller is paired, or the one chosen in the settings is gone |
-| grey, READ ERR | the last read failed; the last known level stays and the plugin keeps trying |
+| grey, READ ERR | the last read failed, or Windows does not say whether the controller is connected; the last known level stays and the plugin keeps trying |
 | dots at the top right (knob) | several controllers are paired; the bright dot is the one shown |
 
 ![Off, level unknown, two controllers, not found, read error and loading on a knob](docs/images/knob-states.png)
@@ -37,7 +38,7 @@ On Windows the plugin reads every 2 seconds while a control is visible, on macOS
 
 | Setting | Values | Default |
 |---|---|---|
-| Controller | Automatic (the connected one, else the one connected last), or one of the paired controllers | Automatic |
+| Controller | Automatic (the connected one, else the one connected last; macOS does not say which that was), or one of the paired controllers | Automatic |
 | Look | White, Colour when the battery is low (amber, red), Green (green, then amber and red) | White |
 
 ### What it cannot show
@@ -81,7 +82,8 @@ Dock. **Uninstall**: quit Stream Dock completely, delete that folder, start Stre
   the controller and never vibrates, lights, configures, pairs or wakes it. Every operation is listed in
   [contracts/controller.md](specs/001-controller-battery/contracts/controller.md).
 - **No network.** It connects only to Stream Dock on this computer. No telemetry.
-- **No address stored.** Settings and logs hold a short one-way id instead of the controller's Bluetooth address.
+- **No address stored.** Logs hold the model, the percentage and the state. A chosen controller is remembered in Stream
+  Dock's settings by a short hash of its Bluetooth address, never the address itself.
 
 ## Troubleshooting
 

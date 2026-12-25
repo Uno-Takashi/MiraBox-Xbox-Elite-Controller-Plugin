@@ -3,6 +3,7 @@
 //   whole settings object with setSettings.
 // - A <select data-source="devices"> is filled by the plugin: sendToPlugin {"request": "listDevices"} is answered with
 //   sendToPropertyInspector {"devices": [{"id", "name"}]} or {"error": "..."}. Its first option stays.
+// - After a turn of the knob the plugin sends {"settings": {...}}, so this page never saves the old choice again.
 // - Elements with data-controller="Keypad" / "Knob" show only for that placement.
 "use strict";
 
@@ -79,7 +80,10 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
       fill();
     } else if (data.event === "sendToPropertyInspector") {
       const status = document.getElementById("message");
-      if (Array.isArray(payload.devices)) {
+      if (payload.settings) {
+        settings = payload.settings; // the knob was turned while this page is open
+        fill();
+      } else if (Array.isArray(payload.devices)) {
         devices = payload.devices;
         status.textContent = devices.length ? "" : "No controller is paired over Bluetooth.";
         fill();

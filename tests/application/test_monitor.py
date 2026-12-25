@@ -65,7 +65,7 @@ def test_an_unexpected_error_is_a_failed_read():
     assert monitor.snapshot.failed and "0123456789AB" not in str(log.lines) and "ZeroDivisionError" in str(log.lines)
 
 
-def test_changes_are_logged_once_with_the_short_id_only():
+def test_changes_are_logged_once_without_any_id():
     source, log = FakeSource(ON), FakeLog()
     monitor = Monitor(source, log)
     monitor.subscribe("a", lambda: None)
@@ -76,8 +76,8 @@ def test_changes_are_logged_once_with_the_short_id_only():
     source.controllers = ()
     monitor.run_once()
     assert [m for _, m in log.lines] == [
-        "controllers: ELITE 2 aaaaaaaa on 93%",
-        "controllers: ELITE 2 aaaaaaaa off 93%",
+        "controllers: ELITE 2 on 93%",
+        "controllers: ELITE 2 off 93%",
         "controllers: none",
     ]
 

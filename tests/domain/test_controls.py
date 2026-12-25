@@ -1,6 +1,7 @@
 """Settings, the shown controller and the knob's turn (data-model.md Settings, Turn)."""
 
 import datetime as dt
+from dataclasses import replace
 
 import pytest
 
@@ -37,6 +38,7 @@ def test_auto_follows_the_connected_one_else_the_last_one():
     assert choose((A, B, C), "auto") == B
     assert choose((A, C), "auto") == C
     assert choose((), "auto") is None
+    assert choose((replace(C, connected=None), B), "auto") == B
     never = Controller("dddddddd", "XBOX", False, None, None)
     assert choose((never, A), "auto") == A and choose((never,), "auto") == never
 
@@ -61,6 +63,13 @@ def test_a_chosen_controller_is_not_replaced():
 )
 def test_turns_step_and_stop_at_the_ends(device, ticks, expected):
     assert turn((A, B, C), Settings(device, "mono"), ticks) == Settings(expected, "mono")
+
+
+def test_a_turn_against_the_end_keeps_automatic():
+    last_on = (A, pad("bbbbbbbb", True, 2))
+    assert turn(last_on, Settings("auto", "mono"), 1) == Settings("auto", "mono")
+    first_on = (pad("aaaaaaaa", True), pad("bbbbbbbb"))
+    assert turn(first_on, Settings("auto", "mono"), -3) == Settings("auto", "mono")
 
 
 def test_a_turn_with_fewer_than_two_controllers_does_nothing():

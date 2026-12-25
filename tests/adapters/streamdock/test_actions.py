@@ -106,6 +106,8 @@ def test_a_turn_chooses_saves_and_draws(dock):
     dock.event("dialRotate", ticks=1)
     assert dock.events("setSettings")[-1]["payload"] == {"other": 1, "device": "bbbbbbbb", "theme": "mono"}
     assert dock.drawn[-1]["label"] == "XBOX" and dock.drawn[-1]["dots"] == (2, 1)
+    (told,) = dock.events("sendToPropertyInspector")  # an open settings page must not save the old choice again
+    assert told["payload"] == {"settings": dock.events("setSettings")[-1]["payload"]}
     count = len(dock.sent)
     dock.event("dialRotate", ticks=1)
     for bad in ("1", None, True, 1.5):
@@ -159,6 +161,28 @@ def test_controllers_of_one_model_are_told_apart():
     dock.monitor.run_once()
     names = [d["name"] for d in dock.events("sendToPropertyInspector")[0]["payload"]["devices"]]
     assert names == ["ELITE 2 aaaa (on)", "ELITE 2 cccc (off)"]
+
+
+def test_an_unknown_connection_has_a_question_mark_in_the_list():
+    dock = Dock(Controller("aaaaaaaa", "ELITE 2", None, 1, None))
+    dock.appear()
+    dock.event("sendToPlugin", request="listDevices")
+    dock.monitor.run_once()
+    assert dock.events("sendToPropertyInspector")[0]["payload"]["devices"][0]["name"] == "ELITE 2 (?)"
+
+
+def test_a_picture_that_could_not_be_drawn_is_tried_again(dock):
+    draw, dock.draw = dock.draw, None
+    dock.plugin.actions.clear()
+    dock.appear()
+    action = dock.plugin.actions["c"]
+    dock.monitor.run_once()
+    action.services.picture = lambda model: 1 / 0
+    dock.source.controllers = (Controller("aaaaaaaa", "ELITE 2", True, 50, None),)
+    dock.monitor.run_once()
+    action.services.picture = draw
+    dock.monitor.run_once()
+    assert dock.drawn[-1]["percent"] == 50
 
 
 def test_a_failed_read_tells_the_inspector(dock):

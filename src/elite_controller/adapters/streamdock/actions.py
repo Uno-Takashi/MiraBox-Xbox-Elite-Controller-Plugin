@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from ...application.monitor import Monitor
 from ...application.presenter import present
 from ...domain import controls
+from ...domain.reading import on_off
 from ..render.pictures import picture as render_picture
 from .runtime import Action, Plugin
 
@@ -65,6 +66,7 @@ class BatteryAction(Action):
         turned = controls.turn(snapshot.controllers, current, ticks)
         if turned != current:
             self.set_settings(controls.settings_to_save(self.settings, turned))
+            self.send_to_inspector({"settings": self.settings})  # an open settings page saves its whole copy
             self.redraw()
 
     def on_send_to_plugin(self, payload: dict) -> None:
@@ -85,7 +87,7 @@ class BatteryAction(Action):
         devices = []
         for c in snapshot.controllers:
             name = c.model if models[c.model] == 1 else f"{c.model} {c.id[:4]}"
-            devices.append({"id": c.id, "name": f"{name} ({'on' if c.connected else 'off'})"})
+            devices.append({"id": c.id, "name": f"{name} ({on_off(c)})"})
         self.send_to_inspector({"devices": devices})
 
     # --- drawing ---
@@ -97,8 +99,8 @@ class BatteryAction(Action):
             model = present(self.controller, settings, self.services.monitor.snapshot, self.services.now())
             if model == self._model:
                 return
-            self._model = model
             self.set_image(self.services.picture(model))
+            self._model = model  # only once drawn: a picture that failed is tried again
 
 
 def action_factory(services: Services) -> Callable[[str, str, dict, Plugin], BatteryAction | None]:

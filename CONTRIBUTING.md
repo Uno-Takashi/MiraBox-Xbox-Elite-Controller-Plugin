@@ -7,7 +7,7 @@ Thanks for helping! Issues and pull requests are welcome.
 Open an issue with the operating system, the MiraBox Stream Dock device and version, the controller and how it is
 connected, the control (a key or a knob, which theme), what you expected and what you saw, and the end of `logs/plugin.log` in the plugin's folder (Windows:
 `%APPDATA%\HotSpot\StreamDock\plugins\com.unotakashi.xbox-elite-controller.sdPlugin\logs\plugin.log`). The log holds the
-model, a short one-way id, the percentage and the state, never the Bluetooth address. A report that macOS works ([docs/testing-macos.md](docs/testing-macos.md))
+model, the percentage and the state, never the Bluetooth address. A report that macOS works ([docs/testing-macos.md](docs/testing-macos.md))
 is as useful as a bug report.
 
 ## Pull requests

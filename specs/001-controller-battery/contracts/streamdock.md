@@ -26,13 +26,15 @@ Stream Dock skill's `references/protocol.md`.
 | setTitle | once on willAppear | `""` |
 | setSettings | a turn changed `device` | the whole settings object |
 | showAlert | a read asked for by a press failed | none |
-| sendToPropertyInspector | the answer below | |
+| sendToPropertyInspector | the messages below | |
 
 ## Property inspector
 
 | Direction | Message |
 |---|---|
 | inspector -> plugin | `{"request": "listDevices"}` |
+| plugin -> inspector, when the read failed | `{"error": "<reason>"}` |
+| plugin -> inspector, after a turn | `{"settings": {...}}`, the saved settings: the page saves its whole copy |
 | plugin -> inspector | `{"devices": [{"id": "<short id>", "name": "ELITE 2 (on)"}]}` |
 
 Rows: Controller (`device`: "Automatic" and the list), Look (`theme`: "White", "Colour when low", "Green").

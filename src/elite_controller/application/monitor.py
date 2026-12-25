@@ -6,7 +6,7 @@ import threading
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from ..domain.reading import Controller, merged
+from ..domain.reading import Controller, merged, on_off
 from .ports import ControllerSource, Log, ReadFailed
 
 
@@ -18,7 +18,7 @@ class Snapshot:
 
 def _summary(controllers: tuple[Controller, ...]) -> str:
     parts = (
-        f"{c.model} {c.id} {'on' if c.connected else 'off'} {'--' if c.percent is None else f'{c.percent}%'}"
+        f"{c.model} {on_off(c)} {'--' if c.percent is None else f'{c.percent}%'}"  # never the id
         for c in controllers
     )
     return "controllers: " + (", ".join(parts) or "none")

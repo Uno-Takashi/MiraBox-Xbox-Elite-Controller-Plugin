@@ -42,7 +42,9 @@ class MacControllers:
 
     def read(self) -> list[Controller]:
         try:
-            done = self._run(COMMAND, capture_output=True, text=True, timeout=TIMEOUT, check=False)
+            done = self._run(
+                COMMAND, capture_output=True, encoding="utf-8", errors="replace", timeout=TIMEOUT, check=False
+            )
         except (OSError, subprocess.SubprocessError) as e:
             raise ReadFailed(f"system_profiler: {type(e).__name__}") from None
         if done.returncode != 0:

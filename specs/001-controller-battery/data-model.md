@@ -26,11 +26,11 @@ chosen controller that is no longer paired shows `none`; it is not replaced by a
 
 | Field | Type | Notes |
 |---|---|---|
-| id | string | the first 8 hexadecimal digits of a SHA-256 of the address; the address never leaves the adapter |
+| id | string | the first 8 hexadecimal digits of a SHA-256 of the address; the address never leaves the adapter. For settings only, never logged: with the maker's part of the address known, the rest can be found by trying |
 | model | string | from the product id: `0B22` "ELITE 2", `0B13` "XBOX", `0B20` "XBOX ONE" |
-| connected | bool | |
+| connected | bool / None | None: the operating system does not say |
 | percent | int 0 to 100 / None | None: never reported, or outside the range |
-| last_change | local time / None | the last connection or disconnection |
+| last_change | local time / None | the last connection or disconnection, as the clock showed then |
 
 Two present entries with one id count as one: the connected one wins.
 
@@ -47,7 +47,7 @@ Checked in this order; the first that holds is shown.
 
 | State | When | Caption | Percentage | Bar |
 |---|---|---|---|---|
-| error | the last read failed | `READ ERR` | last, dimmed (`--` if none) | dimmed |
+| error | the last read failed, or `connected` is None (checked after `none`) | `READ ERR` | last, dimmed (`--` if none) | dimmed |
 | none | no controller, or the chosen one is not paired | `NOT FOUND` | `--` | empty |
 | off | not connected | `OFF 13:07` (today), `OFF 12-25` (month-day, another day), `OFF` (time unknown) | last, dimmed | dimmed |
 | unknown | connected, percent None | `ON` | `--` | empty |
@@ -61,6 +61,7 @@ Before the first read ends, a control shows `--` with no caption (`loading`).
 
 | Field | Type | Notes |
 |---|---|---|
+| kind | `knob` / `key` | from the placement |
 | label | string | the model, or `GAMEPAD` when there is no controller |
 | state | a state above or `loading` | |
 | percent | int / None | |
@@ -71,4 +72,4 @@ Before the first read ends, a control shows `--` with no caption (`loading`).
 ## Turn
 
 A turn steps through the paired controllers in the snapshot's order, one per tick, and stops at the ends. The new choice
-is drawn at once and saved in `device`. With fewer than two controllers a turn does nothing.
+is drawn at once and saved in `device`; a turn against an end changes nothing, so `auto` stays. With fewer than two controllers a turn does nothing.

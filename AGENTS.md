@@ -39,7 +39,7 @@ Runbooks: `.claude/skills/maintenance/SKILL.md` and `.claude/skills/release/SKIL
 domain  <-  application  <-  adapters  <-  composition root (src/elite_controller/main.py)
 ```
 
-- `domain/`: pure Python. `models` (known product ids, the one-way short id), `reading` (`Controller`, merging, states and
+- `domain/`: pure Python. `models` (known product ids, the short id), `reading` (`Controller`, merging, states and
   limits), `controls` (settings, choice, turn).
 - `application/`: `ports` (`ControllerSource`, `ReadFailed`, `Log`), `monitor` (one poller for all controls), `presenter`
   (view models).
@@ -65,8 +65,9 @@ domain  <-  application  <-  adapters  <-  composition root (src/elite_controlle
   or XInput handles; never stop the Xbox Accessories app, Steam or Windows services.
 - **Tests and CI never read a real controller.** Use the fakes or the simulator (`ELITE_CONTROLLER_SIMULATOR=1`). Reading
   the user's own controller from a development machine: only with the user agreeing.
-- **Nothing personal** (II). A Bluetooth address becomes `short_id` inside the reader and appears nowhere else: not in
-  settings, logs, errors or documents. Addresses in tests start with `0123456789`. No person's name, e-mail address, path
+- **Nothing personal** (II). A Bluetooth address becomes `short_id` inside the reader and appears nowhere else. The short
+  id is for the settings and the settings page only, never for logs or documents: someone who knows the maker's part of the
+  address could find the rest by trying. Addresses in tests start with `0123456789`. No person's name, e-mail address, path
   from a developer's machine or list of installed software goes into the repository. Scan before every push (above); the
   owner's commit address is accepted as author and committer only.
 - **Test-first** (III): tests before the code, branch coverage at least 90 %, ruff clean (line length 120). Never replace

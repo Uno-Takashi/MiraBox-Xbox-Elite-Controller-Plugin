@@ -24,7 +24,7 @@ MOST_DOTS = 6
 def _off_caption(controller: Controller, now: dt.datetime) -> str:
     if controller.last_change is None:
         return "OFF"
-    when = controller.last_change.astimezone(now.tzinfo)
+    when = controller.last_change  # already the local time of that moment, whatever the clocks did since
     return f"OFF {when:%H:%M}" if when.date() == now.date() else f"OFF {when:%m-%d}"
 
 

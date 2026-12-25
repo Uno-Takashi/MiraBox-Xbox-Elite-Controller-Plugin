@@ -50,11 +50,12 @@ class WindowsControllers:
             if model is None or node is None:
                 continue
             level = self._api.value(node, BATTERY, BYTE)
+            connected = self._api.value(node, CONNECTED, BOOLEAN)
             found.append(
                 Controller(
                     short_id(match[1]),
                     model,
-                    any(self._api.value(node, CONNECTED, BOOLEAN) or b""),
+                    any(connected) if connected else None,
                     clean_percent(level[0] if level else None),
                     _time(self._api.value(node, LAST_CHANGE, FILETIME)),
                 )

@@ -8,5 +8,5 @@
 - [ ] `CHANGELOG.md` updated for user-visible changes
 - [ ] Still read-only: every operation used to read a controller is in `specs/*/contracts/controller.md` (`tests/test_read_only.py`)
 - [ ] Reads only while a control is visible
-- [ ] `uv run python scripts/scan_public.py --commits origin/main..HEAD` finds nothing personal
+- [ ] `uv run python scripts/scan_public.py --commits origin/main..HEAD --allow-git-identity` finds nothing personal
 - [ ] The Spec Kit documents (`specs/`) still match the code

@@ -46,4 +46,7 @@ def turn(controllers: Sequence[Controller], settings: Settings, ticks: int) -> S
         return settings
     shown = choose(controllers, settings.device)
     index = 0 if shown is None else controllers.index(shown) + ticks
-    return replace(settings, device=controllers[max(0, min(index, len(controllers) - 1))].id)
+    turned = controllers[max(0, min(index, len(controllers) - 1))]
+    if turned == shown:  # against an end: "auto" stays "auto"
+        return settings
+    return replace(settings, device=turned.id)
