@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
+The first version.
+
 ### Added
 
 - Controller battery, on knobs (the control bar) and keys: the percentage, a bar and the connection state of an Xbox
@@ -15,4 +19,12 @@ All notable changes to this project are documented in this file. The format is b
 - Themes White (default), Colour when the battery is low, and Green.
 - Read-only on Windows through the operating system's device properties; a macOS reader that is not tested on a Mac.
 
-[Unreleased]: https://github.com/Uno-Takashi/MiraBox-Xbox-Elite-Controller-Plugin/commits/main
+### Tested
+
+- On the device: Stream Dock 3.10.206 on Windows 11 with an N4 Pro E and an Elite Series 2 (`0B22`), on a knob: off, on and
+  off again, the percentage against Windows' Bluetooth settings, and the looks.
+- Not yet tried: during a game, an idle controller going to sleep while the plugin runs, after a PC restart, with
+  Bluetooth switched off, several controllers. macOS: built and smoke-tested by CI only.
+
+[Unreleased]: https://github.com/Uno-Takashi/MiraBox-Xbox-Elite-Controller-Plugin/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Uno-Takashi/MiraBox-Xbox-Elite-Controller-Plugin/releases/tag/v0.1.0
