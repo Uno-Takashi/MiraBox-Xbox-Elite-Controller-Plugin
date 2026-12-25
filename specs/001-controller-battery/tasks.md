@@ -75,3 +75,18 @@
 
 - Phase 1, then 2, then 3, then 4, then 5. T004 waits for the icon colour. T037 needs the user. A release is not part of
   these tasks: it is asked about separately.
+
+## Requirement coverage
+
+| Requirement | Tasks |
+|---|---|
+| FR-001, FR-002, FR-003 | T008, T009, T014, T016, T021, T025 |
+| FR-004 | T010, T016 |
+| FR-005 | T037 |
+| FR-006 | T008, T020, T024, T027 |
+| FR-007 | T020, T022, T026, T028 |
+| FR-008 | T008 to T013, T020 to T023, T030 |
+| FR-009, FR-010 | T035 |
+| SC-001 | T029 |
+| SC-002, SC-003, SC-004 | T037 |
+| SC-005 | the user's picks in `design.md`; T022, T030 |
