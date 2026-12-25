@@ -1,6 +1,6 @@
 # Design: Xbox Elite Controller battery
 
-Status: **layout, themes, icon family and key face chosen on 2026-12-26**; the icon colour is open. All sample figures are invented. The sheets were
+Status: **every choice made by the user on 2026-12-26**. All sample figures are invented. The sheets were
 rendered with headless Chrome; the device pictures will be drawn by the plugin, so letter shapes will differ a little.
 No Microsoft or Xbox logo is used.
 
@@ -52,4 +52,4 @@ One face, in every state and theme: [design/key-round-1/sheet.png](design/key-ro
 ## Icon colour
 
 Colour round 1 (2026-12-26): [design/colour-round-1/sheet.png](design/colour-round-1/sheet.png). A and G mono, B and H flat,
-C and I duotone, D and J gradient, E and K pastel, F and L neon. Proposed: flat (B, H). Chosen: waiting.
+C and I duotone, D and J gradient, E and K pastel, F and L neon. Proposed: flat (B, H). Chosen: flat (B, H), 2026-12-26.

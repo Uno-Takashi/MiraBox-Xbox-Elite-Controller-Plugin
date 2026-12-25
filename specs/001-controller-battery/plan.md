@@ -23,7 +23,7 @@ websockets (the fake Stream Dock). uv with `uv.lock`.
 **Storage**: action settings in Stream Dock. No files except the log.
 
 **Testing**: pytest with branch coverage (fails under 90 %); a fake `cfgmgr32` and recorded-shape `system_profiler` answers
-with invented values; an in-memory controller source and a fake clock; a simulator; a fake Stream Dock.
+with invented values; an in-memory controller source; a simulator; a fake Stream Dock.
 
 **Target Platform**: MiraBox Stream Dock 3.10.206 or later on Windows 11 (device: N4 Pro E); macOS 11 or later built and
 smoke-tested by CI only.
