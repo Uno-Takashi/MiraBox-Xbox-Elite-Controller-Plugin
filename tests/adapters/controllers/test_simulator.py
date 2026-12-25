@@ -1,5 +1,6 @@
 """The simulator and the reader for other systems."""
 
+import datetime as dt
 import json
 
 import pytest
@@ -21,7 +22,9 @@ def test_a_script_file_is_read_again_each_time(tmp_path):
     source = SimulatedControllers(str(path))
     path.write_text(json.dumps([{"model": "XBOX", "connected": False, "last_change": "2026-12-25T04:07:00+00:00"}]))
     (pad,) = source.read()
-    assert (pad.model, pad.connected, pad.percent, pad.last_change.hour) == ("XBOX", False, None, 4)
+    moment = dt.datetime(2026, 12, 25, 4, 7, tzinfo=dt.UTC)
+    assert (pad.model, pad.connected, pad.percent, pad.last_change) == ("XBOX", False, None, moment)
+    assert pad.last_change.utcoffset() == moment.astimezone().utcoffset()  # local time, as the display shows it
     path.write_text("[]")
     assert source.read() == []
     path.write_text('"fail"')

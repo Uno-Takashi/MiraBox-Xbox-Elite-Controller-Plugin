@@ -11,6 +11,7 @@ let socket = null;
 let inspectorUUID = null;
 let actionUUID = null;
 let controller = null;
+let controlContext = null; // the key or knob this page belongs to
 let settings = {};
 let devices = null; // null until the plugin answered
 
@@ -60,6 +61,7 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
   try {
     const info = JSON.parse(actionInfo);
     actionUUID = info.action;
+    controlContext = info.context || null;
     settings = (info.payload && info.payload.settings) || {};
     controller = (info.payload && info.payload.controller) || null;
   } catch (e) {
@@ -81,6 +83,7 @@ function connectElgatoStreamDeckSocket(port, uuid, registerEvent, appInfo, actio
     } else if (data.event === "sendToPropertyInspector") {
       const status = document.getElementById("message");
       if (payload.settings) {
+        if (controlContext && data.context && data.context !== controlContext) return; // another control's
         settings = payload.settings; // the knob was turned while this page is open
         fill();
       } else if (Array.isArray(payload.devices)) {

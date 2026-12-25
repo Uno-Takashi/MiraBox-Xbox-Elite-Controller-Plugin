@@ -33,7 +33,7 @@ class SimulatedControllers:
                 entry["model"],
                 entry["connected"],
                 clean_percent(entry.get("percent")),
-                dt.datetime.fromisoformat(entry["last_change"]) if entry.get("last_change") else None,
+                dt.datetime.fromisoformat(entry["last_change"]).astimezone() if entry.get("last_change") else None,
             )
             for i, entry in enumerate(data)
         ]

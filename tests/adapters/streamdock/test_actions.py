@@ -172,15 +172,13 @@ def test_an_unknown_connection_has_a_question_mark_in_the_list():
 
 
 def test_a_picture_that_could_not_be_drawn_is_tried_again(dock):
-    draw, dock.draw = dock.draw, None
-    dock.plugin.actions.clear()
     dock.appear()
     action = dock.plugin.actions["c"]
     dock.monitor.run_once()
     action.services.picture = lambda model: 1 / 0
     dock.source.controllers = (Controller("aaaaaaaa", "ELITE 2", True, 50, None),)
     dock.monitor.run_once()
-    action.services.picture = draw
+    action.services.picture = dock.draw
     dock.monitor.run_once()
     assert dock.drawn[-1]["percent"] == 50
 
