@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Xbox Elite Controller settings</title>
+  <link rel="stylesheet" href="pi.css" />
+</head>
+
+<body>
+  <!-- Every element with data-setting is bound to that setting of the action and saved on change. The plugin
+       fills the select with data-source="devices", checks every value and falls back to the default. -->
+  <div class="row">
+    <label for="device">Controller</label>
+    <select id="device" data-setting="device" data-default="auto" data-source="devices">
+      <option value="auto">Automatic (the connected one)</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="theme">Look</label>
+    <select id="theme" data-setting="theme" data-default="mono">
+      <option value="mono">White (like Stream Dock's own controls)</option>
+      <option value="status">Colour when the battery is low</option>
+      <option value="green">Green</option>
+    </select>
+  </div>
+  <p class="note" id="message"></p>
+  <p class="note" data-controller="Knob">With several controllers, turn the knob to choose one.</p>
+  <p class="note">Press to read the battery again. Whether the controller is charging cannot be read over Bluetooth.</p>
+  <script src="pi.js"></script>
+</body>
+
+</html>

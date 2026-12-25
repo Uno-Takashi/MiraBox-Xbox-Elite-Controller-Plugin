@@ -1,0 +1,130 @@
+{
+  "steps": [
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "k0",
+      "payload": {
+        "settings": {
+          "theme": "mono"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "k0"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "p0",
+      "payload": {
+        "settings": {
+          "theme": "mono"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "p0"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "k1",
+      "payload": {
+        "settings": {
+          "theme": "status"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "k1"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "p1",
+      "payload": {
+        "settings": {
+          "theme": "status"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "p1"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "k2",
+      "payload": {
+        "settings": {
+          "theme": "green"
+        },
+        "controller": "Knob"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "k2"
+    },
+    {
+      "send": "willAppear",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "p2",
+      "payload": {
+        "settings": {
+          "theme": "green"
+        },
+        "controller": "Keypad"
+      }
+    },
+    {
+      "expect": "setImage",
+      "context": "p2"
+    },
+    {
+      "send": "dialRotate",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "k0",
+      "payload": {
+        "ticks": 1
+      }
+    },
+    {
+      "expect": "setSettings",
+      "context": "k0"
+    },
+    {
+      "send": "dialUp",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "k0",
+      "payload": {}
+    },
+    {
+      "send": "keyUp",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "p0",
+      "payload": {}
+    },
+    {
+      "send": "sendToPlugin",
+      "action": "com.unotakashi.xbox-elite-controller.battery",
+      "context": "k0",
+      "payload": {
+        "request": "listDevices"
+      }
+    },
+    {
+      "expect": "sendToPropertyInspector",
+      "context": "k0"
+    }
+  ]
+}

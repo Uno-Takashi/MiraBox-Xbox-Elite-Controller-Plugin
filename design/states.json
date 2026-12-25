@@ -1,0 +1,157 @@
+{
+  "description": "States and themes for svg-tools.mjs mockup. gaugeA/B/C/K are bar widths in pixels for layouts A, B, C and the key.",
+  "themes": {
+    "mono": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#3c3c3c",
+      "value": "#ffffff",
+      "normal": "#ffffff",
+      "low": "#ffffff",
+      "critical": "#ffffff",
+      "off": "#8a8a8a",
+      "error": "#ffffff",
+      "faded": "#6a6a6a"
+    },
+    "status": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#3c3c3c",
+      "value": "#ffffff",
+      "normal": "#ffffff",
+      "low": "#f5a623",
+      "critical": "#ef4444",
+      "off": "#8a8a8a",
+      "error": "#f5a623",
+      "faded": "#6a6a6a"
+    },
+    "green": {
+      "bg": "#000000",
+      "fg": "#ffffff",
+      "dim": "#3c3c3c",
+      "value": "#ffffff",
+      "normal": "#34d399",
+      "low": "#f5a623",
+      "critical": "#ef4444",
+      "off": "#8a8a8a",
+      "error": "#f5a623",
+      "faded": "#6a6a6a"
+    }
+  },
+  "states": [
+    {
+      "name": "normal",
+      "tone": "normal",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "93%",
+        "caption": "ON",
+        "gaugeA": 138,
+        "gaugeB": 52,
+        "gaugeC": 68,
+        "gaugeK": 97
+      }
+    },
+    {
+      "name": "low",
+      "tone": "low",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "15%",
+        "caption": "LOW",
+        "gaugeA": 22,
+        "gaugeB": 8,
+        "gaugeC": 11,
+        "gaugeK": 16
+      }
+    },
+    {
+      "name": "critical",
+      "tone": "critical",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "4%",
+        "caption": "VERY LOW",
+        "gaugeA": 6,
+        "gaugeB": 2,
+        "gaugeC": 3,
+        "gaugeK": 4
+      }
+    },
+    {
+      "name": "off",
+      "tone": "off",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "93%",
+        "caption": "OFF 13:07",
+        "gaugeA": 138,
+        "gaugeB": 52,
+        "gaugeC": 68,
+        "gaugeK": 97
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "unknown",
+      "tone": "off",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "--",
+        "caption": "ON",
+        "gaugeA": 0,
+        "gaugeB": 0,
+        "gaugeC": 0,
+        "gaugeK": 0
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "none",
+      "tone": "off",
+      "values": {
+        "label": "GAMEPAD",
+        "percent": "--",
+        "caption": "NOT FOUND",
+        "gaugeA": 0,
+        "gaugeB": 0,
+        "gaugeC": 0,
+        "gaugeK": 0
+      },
+      "valueTone": "faded"
+    },
+    {
+      "name": "error",
+      "tone": "error",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "93%",
+        "caption": "READ ERR",
+        "gaugeA": 138,
+        "gaugeB": 52,
+        "gaugeC": 68,
+        "gaugeK": 97
+      },
+      "valueTone": "faded",
+      "flags": {
+        "stale": true
+      }
+    },
+    {
+      "name": "several",
+      "tone": "normal",
+      "values": {
+        "label": "ELITE 2",
+        "percent": "93%",
+        "caption": "ON",
+        "gaugeA": 138,
+        "gaugeB": 52,
+        "gaugeC": 68,
+        "gaugeK": 97
+      },
+      "flags": {
+        "several": true
+      }
+    }
+  ]
+}

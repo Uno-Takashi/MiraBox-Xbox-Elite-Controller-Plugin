@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 112" width="176" height="112">
+<rect width="176" height="112" fill="#000000"/>
+<text x="14" y="28" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="15" fill="#ffffff">GAMEPAD</text>
+<text x="162" y="28" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="13" fill="#8a8a8a" text-anchor="end">NOT FOUND</text>
+<text x="12" y="74" font-family="Segoe UI, Helvetica, Arial, DejaVu Sans, sans-serif" font-size="40" fill="#6a6a6a">--</text>
+<rect x="14" y="86" width="148" height="10" rx="5" fill="#3c3c3c"/><rect x="14" y="86" width="0" height="10" rx="5" fill="#8a8a8a"/>
+
+</svg>

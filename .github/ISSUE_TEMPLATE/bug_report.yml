@@ -1,0 +1,34 @@
+name: Bug report or platform report
+description: Something does not work, or you tried the plugin on a system not marked as tested (for example macOS).
+labels: [bug]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: System, MiraBox Stream Dock device and software version
+      placeholder: Windows 11, N4 Pro E, Stream Dock 3.10.206
+    validations:
+      required: true
+  - type: input
+    id: controller
+    attributes:
+      label: Controller and how it is connected
+      placeholder: Xbox Elite Wireless Controller Series 2, Bluetooth
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw (on a key or a knob, which theme).
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: >-
+        The end of the plugin's logs/plugin.log (Windows:
+        %APPDATA%\HotSpot\StreamDock\plugins\com.unotakashi.xbox-elite-controller.sdPlugin\logs\plugin.log). It holds the
+        model, the percentage and the state, never the Bluetooth address.
+      render: text
