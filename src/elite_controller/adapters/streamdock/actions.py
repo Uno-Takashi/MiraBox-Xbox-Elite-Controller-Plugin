@@ -38,8 +38,10 @@ class BatteryAction(Action):
     def on_appeared(self) -> None:
         self._visible = True
         self.set_title("")
-        self.redraw()
-        self.services.monitor.subscribe(self.context, self.redraw)
+        try:
+            self.redraw()
+        finally:  # a first picture that fails must not stop the readings: the next one draws again
+            self.services.monitor.subscribe(self.context, self.redraw)
 
     def on_will_disappear(self) -> None:
         with self._draw_lock:  # a redraw already running on the monitor's thread finishes first

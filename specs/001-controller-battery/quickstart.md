@@ -40,5 +40,6 @@ Expected: registers, draws, answers a press, exits when the connection closes, l
 6. With several controllers paired: open the settings page, turn the knob, change Look; the chosen controller stays. Turning another
    knob while the page is open does not change the page.
 7. Restart the PC with the controller off: the control shows OFF, not READ ERR.
+8. Switch Bluetooth off on the PC, if nothing else needs it: note whether the control shows OFF or NOT FOUND.
 
 Record what was seen in `research.md`. macOS: `docs/testing-macos.md`.

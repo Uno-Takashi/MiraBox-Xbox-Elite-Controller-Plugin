@@ -38,7 +38,7 @@ On Windows the plugin reads every 2 seconds while a control is visible, on macOS
 
 | Setting | Values | Default |
 |---|---|---|
-| Controller | Automatic (the connected one, else the one connected last; macOS does not say which that was), or one of the paired controllers | Automatic |
+| Controller | Automatic (the connected one, the first of several, else the one connected last; macOS does not say which that was), or one of the paired controllers | Automatic |
 | Look | White, Colour when the battery is low (amber, red), Green (green, then amber and red) | White |
 
 ### What it cannot show
@@ -93,7 +93,7 @@ readings and failed reads.
 | Problem | Fix |
 |---|---|
 | The action does not appear | Check that `com.unotakashi.xbox-elite-controller.sdPlugin` is a folder directly in the plugins folder, then quit Stream Dock completely and start it again: it reads new plugins only at start-up. |
-| NOT FOUND | Pair the controller over Bluetooth. If you chose a controller in the settings and paired it again, choose Automatic. If it is paired and still not found, open an issue with its model. |
+| NOT FOUND | Check that Bluetooth is on, and pair the controller. If you chose a controller in the settings and paired it again, choose Automatic. If it is paired and still not found, open an issue with its model. |
 | OFF while you play | The controller is connected by cable or by the Xbox Wireless Adapter; the plugin reads Bluetooth only. |
 | `--` with ON | The operating system has no level yet; it usually appears soon after connecting. On macOS it may never appear (untested). |
 | macOS: the plugin does not start | Clear the quarantine flag (Install, step 3). |
@@ -104,9 +104,12 @@ To report a problem, open an issue with the end of `plugin.log` ([CONTRIBUTING.m
 
 - **Reading on Windows 11**: an Elite Series 2 (product id `0B22`) over Bluetooth; the level equals the controller's own
   Battery Level, and switching it off was seen within a second (2026-12-25, [research.md](specs/001-controller-battery/research.md)).
+- **On the device**: Stream Dock 3.10.206 on Windows 11 with an N4 Pro E, the action on a knob: off, on and off again
+  shown within 5 seconds, the percentage equal to Windows' Bluetooth settings, and the looks (2026-12-26).
 - **macOS**: built and smoke-tested by CI on simulated controllers, not run on a Mac. Whether macOS reports this
   controller's battery is unknown. Steps to try it: [docs/testing-macos.md](docs/testing-macos.md).
-- **Not tried**: other Xbox controllers, two controllers at once, the tap on the control bar and waking from sleep
+- **Not tried**: a game in the foreground, an idle controller going to sleep while the plugin runs, a key instead of a
+  knob on the device, other Xbox controllers, two controllers at once, the tap on the control bar and waking from sleep
   (upstream Stream Dock events).
 
 ## Development

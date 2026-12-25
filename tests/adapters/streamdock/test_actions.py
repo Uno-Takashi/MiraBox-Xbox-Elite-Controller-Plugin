@@ -23,8 +23,8 @@ class Dock:
         self.source = FakeSource(*controllers)
         self.monitor = Monitor(self.source, FakeLog())
         self.drawn: list[dict] = []
-        services = Services(self.monitor, lambda: NOW, self.draw)
-        self.plugin = Plugin(1, "u", "r", action_factory(services), on_wake=self.monitor.read_now)
+        self.services = Services(self.monitor, lambda: NOW, self.draw)
+        self.plugin = Plugin(1, "u", "r", action_factory(self.services), on_wake=self.monitor.read_now)
         self.sent: list[dict] = []
         self.plugin.send = self.sent.append
 
@@ -56,6 +56,21 @@ def test_appearing_draws_then_reads(dock):
     assert dock.drawn[0]["state"] == "loading"
     dock.monitor.run_once()
     assert dock.drawn[-1]["percent"] == 93 and dock.drawn[-1]["dots"] == (2, 0)
+
+
+def test_a_first_picture_that_fails_does_not_stop_the_readings(dock):
+    draw, dock.failing = dock.draw, True
+
+    def draw_or_fail(model):
+        if dock.failing:
+            raise MemoryError
+        return draw(model)
+
+    dock.services.picture = draw_or_fail
+    dock.appear()
+    dock.failing = False
+    assert dock.monitor.run_once()
+    assert dock.drawn[-1]["percent"] == 93
 
 
 def test_the_same_picture_is_not_drawn_or_sent_twice(dock):

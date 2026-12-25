@@ -60,6 +60,24 @@ Value `0002` (654 bytes) reads as 109 records of a 16-bit number and a 32-bit va
 - Battery Level, the PnP properties, XInput and `Windows.Gaming.Input` showed no charging state. In the second test the
   last one stayed "Discharging" through both connections.
 
+## Device check (2026-12-26, Stream Dock 3.10.206, N4 Pro E, Windows 11)
+
+The user placed the action on a knob, and confirmed quickstart scenario 5 as follows; the times are from `plugin.log`.
+
+| Check | Result |
+|---|---|
+| Placed with the controller off | read as off, 100 %, at 04:40:47; the grey OFF picture |
+| Switched on | shown as on, 100 %, at 04:40:55, within 5 s for the user (SC-002) |
+| Switched off | Windows recorded the change at 04:41:17.8, the plugin read it at 04:41:19.3: 1.5 s (SC-002) |
+| Percentage | equal to Windows' Bluetooth settings (SC-003) |
+| Look | changing it changes the colours |
+
+The controller was on for about 25 seconds, and the PC was not restarted, so this check says nothing about a game in the
+foreground (FR-005), an idle controller going to sleep (SC-004) or the picture after a restart.
+
+An enumerator that does not exist gives success and an empty list, not an error (asked with an invented name, 2026-12-26),
+so a PC that never had a Bluetooth LE device shows NOT FOUND.
+
 ## Sources
 
 | Source | Kind | Covers | Checked |
@@ -73,7 +91,12 @@ Value `0002` (654 bytes) reads as 109 records of a 16-bit number and a 32-bit va
 - Whether the controller went to sleep by itself at 13:07:32 (18 minutes after connecting, while it was being read every
   10 s) or was switched off.
 - How fast the level falls in use, and when it leaves 100 % after charging.
-- Several controllers, a cable to the PC, the Xbox wireless adapter, a game in the foreground, macOS.
+- With the plugin running: a game in the foreground (FR-005), an idle controller going to sleep by itself (SC-004), and the
+  picture after restarting the PC with the controller off. The plugin sends nothing to the controller, so no effect on
+  its sleep is expected.
+- What is shown while Bluetooth is switched off on the PC. Only present device nodes are listed: if Windows removes them
+  with the radio, the control shows NOT FOUND instead of OFF.
+- Several controllers, a cable to the PC, the Xbox wireless adapter, macOS.
 
 ## Risks and safety rules
 

@@ -6,7 +6,7 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
-from .reading import Controller, freshest
+from .reading import Controller, automatic
 
 ACTIONS = ("battery",)
 AUTO = "auto"
@@ -36,7 +36,7 @@ def settings_to_save(raw: Mapping, settings: Settings) -> dict:
 def choose(controllers: Sequence[Controller], device: str) -> Controller | None:
     """The controller to show. A chosen one that is gone is not replaced by another."""
     if device == AUTO:
-        return freshest(controllers)
+        return automatic(controllers)
     return next((c for c in controllers if c.id == device), None)
 
 

@@ -43,6 +43,7 @@ low), **green** (always green, amber and red when low).
 | unknown | `--`, `ON`: connected, but no level was reported |
 | none | `--`, `NOT FOUND`: no controller is paired |
 | error | the last percentage dimmed, `READ ERR` |
+| loading | `--` without a caption, until the first read ends (up to 2 seconds); derived from `none`, not on the sheets the user approved |
 | several | as normal, with one dot per controller |
 
 ## Key

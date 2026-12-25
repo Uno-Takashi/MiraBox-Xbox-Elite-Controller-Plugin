@@ -4,7 +4,7 @@ import datetime as dt
 
 import pytest
 
-from elite_controller.domain.reading import Controller, clean_percent, merged, state
+from elite_controller.domain.reading import Controller, automatic, clean_percent, merged, state
 
 UTC = dt.UTC
 EARLY, LATE = dt.datetime(2026, 1, 1, tzinfo=UTC), dt.datetime(2026, 1, 2, tzinfo=UTC)
@@ -43,6 +43,25 @@ def test_one_controller_paired_twice_is_shown_once():
     older = pad(connected=False, percent=40, last_change=EARLY)
     assert merged([older, old]) == merged([old, older]) == (old,)
     assert merged([pad(connected=False, last_change=None), old]) == (old,)
+
+
+def test_automatic_stays_with_the_controller_connected_first():
+    first, second = pad("bbbbbbbb", last_change=EARLY), pad("aaaaaaaa", last_change=LATE)
+    assert automatic([first, second]) == automatic([second, first]) == first
+    undated = pad("cccccccc", last_change=None)
+    assert automatic([undated, second]) == automatic([second, undated]) == second
+    assert automatic([undated, pad("dddddddd")]) == undated
+
+
+def test_automatic_without_a_connected_controller_shows_the_one_connected_last():
+    older, newer = (
+        pad("aaaaaaaa", connected=False, last_change=EARLY),
+        pad("bbbbbbbb", connected=None, last_change=LATE),
+    )
+    assert automatic([older, newer]) == automatic([newer, older]) == newer
+    on = pad("cccccccc", last_change=EARLY)
+    assert automatic([older, newer, on]) == on
+    assert automatic([]) is None
 
 
 def test_controllers_are_sorted_by_model_then_id():

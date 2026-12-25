@@ -83,7 +83,7 @@ domain  <-  application  <-  adapters  <-  composition root (src/elite_controlle
 ```
 
 - `domain/`: pure Python (no I/O, threads, clocks, Pillow or WebSocket). `models.py` (the known product ids, the short
-  id), `reading.py` (`Controller`, which one is freshest, merging, the state rules and the low limits),
+  id), `reading.py` (`Controller`, the automatic choice, merging, the state rules and the low limits),
   `controls.py` (settings, choosing a controller, knob turns).
 - `application/`: imports only the domain and the standard library. `ports.py` (`ControllerSource`, `ReadFailed`, `Log`),
   `monitor.py` (one poller for all controls, on its own thread, only while a control is visible), `presenter.py`

@@ -50,7 +50,7 @@ The user places the same display on a key (144x144); releasing the key reads the
 ### Edge Cases
 
 - No controller paired: a "no controller" picture, not an error.
-- Bluetooth switched off: the controller is shown as off.
+- Bluetooth switched off: the controller is shown as off (not checked on Windows, see `research.md`).
 - The same controller paired twice in the past: only the present pairing is shown.
 - Several controllers: each control follows the first connected one, or the one chosen for it.
 - Several controls showing one controller: its state is read once for all of them.
@@ -86,7 +86,8 @@ The user places the same display on a key (144x144); releasing the key reads the
 ### Measurable Outcomes
 
 - **SC-001**: A connected controller's level appears within 2 seconds after the control is placed.
-- **SC-002**: Switching the controller on or off shows on the control within 5 seconds of the operating system knowing.
+- **SC-002**: Switching the controller on or off shows on the control within 5 seconds of the operating system knowing, on
+  Windows. On macOS, where a read is a command that takes seconds, within about 30 seconds (`plan.md`).
 - **SC-003**: The percentage equals the one in the operating system's Bluetooth settings.
 - **SC-004**: With the plugin running, an idle controller still goes to sleep by itself.
 - **SC-005**: Every state has a picture the user approved.

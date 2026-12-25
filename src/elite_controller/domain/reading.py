@@ -32,9 +32,13 @@ def _freshness(controller: Controller) -> tuple[bool, float]:
     return controller.connected is True, changed.timestamp() if changed else float("-inf")
 
 
-def freshest(controllers: Iterable[Controller]) -> Controller | None:
-    """The connected one, else the one connected last."""
-    return max(controllers, key=_freshness, default=None)
+def automatic(controllers: Iterable[Controller]) -> Controller | None:
+    """The first connected one, so that a second one does not take over the display; else the one connected last."""
+    known = tuple(controllers)
+    on = [c for c in known if c.connected]
+    if on:
+        return min(on, key=lambda c: c.last_change.timestamp() if c.last_change else float("inf"))
+    return max(known, key=_freshness, default=None)
 
 
 def merged(controllers: Iterable[Controller]) -> tuple[Controller, ...]:
