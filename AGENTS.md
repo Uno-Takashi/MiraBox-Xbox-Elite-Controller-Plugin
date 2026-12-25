@@ -84,6 +84,7 @@ domain  <-  application  <-  adapters  <-  composition root (src/elite_controlle
 
 - WSL and containers see no Bluetooth devices; use the Windows Python to read the real controller.
 - The battery property's key is undocumented by Microsoft; its value was compared with the GATT Battery Level.
+- `DEVPKEY_Bluetooth_LastConnectedTime` holds the local wall clock, not UTC: do not "fix" the conversion in `windows.py`.
 - An enumerator without devices returns an empty list, not an error: no Bluetooth LE devices means NOT FOUND.
 - Quit Stream Dock before replacing the executable; it reads the manifest only at start-up.
 - The packaged plugin has no console on Windows: `logs/plugin.log` next to the executable.

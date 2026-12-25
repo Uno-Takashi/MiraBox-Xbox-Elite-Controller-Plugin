@@ -16,7 +16,7 @@ sent to a controller. Sources and measurements: [../research.md](../research.md)
 |---|---|---|---|
 | `{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2` | byte | battery percentage | Elite Series 2, firmware 5.13.3146.0, 2026-12-25; undocumented key |
 | `{83DA6326-97A6-4088-9453-A1923F573B29} 15` | boolean | connected | same |
-| `{2BD67D8B-8BEB-48D5-87E0-6CDA3428040A} 11` | file time | last connection or disconnection | same |
+| `{2BD67D8B-8BEB-48D5-87E0-6CDA3428040A} 11` | file time | last connection or disconnection, as the local wall clock (not UTC) | same |
 
 The product id comes from the instance ids of the node's children (`VID&02045E_PID&....`), matched by the address both
 contain. Known ids: `0B22` Elite Series 2 (verified); `0B13` Xbox Series X|S and updated models, `0B20` Xbox One S (upstream:

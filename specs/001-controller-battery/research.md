@@ -22,7 +22,7 @@
 | Battery percentage | `{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2` (byte, percent). Equal to the controller's own Battery Level characteristic (`180F` / `2A19`) each time both were read: 93 and 100 |
 | When the level was reported | `{104EA319-...} 7` (file time). It moved when the level changed, not at each connection |
 | Connected or not | `{83DA6326-97A6-4088-9453-A1923F573B29} 15` (boolean). A power-off was seen within 1 s |
-| Last connection change | `DEVPKEY_Bluetooth_LastConnectedTime`: updated at connection and at disconnection |
+| Last connection change | `DEVPKEY_Bluetooth_LastConnectedTime`: updated at connection and at disconnection. It holds the local wall clock, not UTC as file times usually do: every change recorded on 2026-12-25 matched the PC's local clock (UTC+9), at connections and at disconnections |
 | Level while off | the last level stays readable, so it must be shown as old |
 | Charging | the Battery Service holds only `2A19`; `{104EA319-...} 3` stayed false and `Windows.Gaming.Input` stayed "Discharging" after the user reported starting to charge |
 | Level around charging | 93 -> 100 % at 12:38:24, about when the user reported starting to charge; still 100 % after the reported unplugging, a power-off and a reconnection |

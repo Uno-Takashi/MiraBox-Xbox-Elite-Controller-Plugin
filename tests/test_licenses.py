@@ -517,13 +517,14 @@ def recorded_build(world: World, listing: str) -> Path:
 
 def test_a_real_windows_build_with_uvs_cpython(tmp_path):
     world = World(tmp_path, windows=True, builtins=WINDOWS_BUILTINS)
-    fake_pe(world.base / "vcruntime140.dll")
+    fake_pe(world.base / "VCRUNTIME140.dll")
+    fake_pe(world.base / "VCRUNTIME140_1.dll")
     recorded_build(world, "python-files-windows-cpython-3.12.16.txt")
     found = world.collect()
     assert set(found) == PYTHON_PARTS | {"Microsoft Visual C++ run-time"}
     assert found["HACL*"].bundled == {"linked into Python (_md5, _sha1, _sha2, _sha3)"}  # built in on Windows
     vc = found["Microsoft Visual C++ run-time"]
-    assert vc.version == "14.44.35211.0" and vc.bundled == {"vcruntime140.dll"}
+    assert vc.version == "14.44.35211.0" and vc.bundled == {"VCRUNTIME140.dll", "VCRUNTIME140_1.dll"}
     assert "Microsoft Distributable Code" in vc.texts[0][1]
     assert found["Python"].texts[0][1] == PSF  # LICENSE.txt at the root of a Windows installation
 

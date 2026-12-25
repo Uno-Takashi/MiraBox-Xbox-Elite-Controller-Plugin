@@ -1,6 +1,7 @@
 """The Windows reader on a fake cfgmgr32 (contracts/controller.md)."""
 
 import datetime as dt
+import time
 
 import pytest
 
@@ -23,8 +24,9 @@ from .fake_cfgmgr import (
     parent,
 )
 
-WHEN = dt.datetime(2026, 12, 25, 4, 7, 32, tzinfo=dt.UTC)
-TICKS = int((WHEN - dt.datetime(1601, 1, 1, tzinfo=dt.UTC)).total_seconds()) * 10_000_000
+WALL = dt.datetime(2026, 12, 25, 13, 7, 32)  # Windows stores this property as the local wall clock, not as UTC
+WHEN = WALL.astimezone()
+TICKS = int((WALL - dt.datetime(1601, 1, 1)).total_seconds()) * 10_000_000
 
 
 @pytest.fixture
@@ -45,6 +47,18 @@ def test_a_connected_controller(dll):
 def test_a_controller_that_is_off_keeps_its_last_level(dll):
     dll.add(PAD_ADDRESS, percent=40, connected=False)
     assert read(dll) == [Controller(short_id(PAD_ADDRESS), "ELITE 2", False, 40, None)]
+
+
+@pytest.mark.skipif(not hasattr(time, "tzset"), reason="the time zone of a process cannot be set on Windows")
+def test_the_last_change_is_the_local_wall_clock(dll, monkeypatch):
+    dll.add(PAD_ADDRESS, last=TICKS)
+    monkeypatch.setenv("TZ", "JST-9")
+    time.tzset()
+    try:
+        assert read(dll)[0].last_change == dt.datetime(2026, 12, 25, 4, 7, 32, tzinfo=dt.UTC)
+    finally:
+        monkeypatch.undo()
+        time.tzset()
 
 
 def test_other_devices_are_left_out(dll):
@@ -72,6 +86,8 @@ def test_missing_and_strange_properties_are_unknown(dll):
     assert read(dll)[0].last_change is None
     values[LAST_CHANGE] = (FILETIME, b"\xff" * 8)  # beyond the calendar
     assert read(dll)[0].last_change is None
+    values[LAST_CHANGE] = (FILETIME, b"\x01" + b"\x00" * 7)  # 1601: before what the system can convert, or fine
+    assert len(read(dll)) == 1
     values[LAST_CHANGE] = (FILETIME, b"\x01")
     assert read(dll)[0].last_change is None
     values[LAST_CHANGE] = (BYTE, b"\x01" * 600)  # does not fit the buffer

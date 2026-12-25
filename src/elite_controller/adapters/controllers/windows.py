@@ -16,15 +16,16 @@ LAST_CHANGE = PropertyKey.of("2BD67D8B-8BEB-48D5-87E0-6CDA3428040A", 11)
 
 _DEVICE = re.compile(r"BTHLE\\DEV_([0-9A-F]{12})\\", re.IGNORECASE)
 _SERVICE = re.compile(r"_VID&[0-9A-F]{2}([0-9A-F]{4})_PID&([0-9A-F]{4})_REV&[0-9A-F]{4}_([0-9A-F]{12})\\", re.I)
-_EPOCH = dt.datetime(1601, 1, 1, tzinfo=dt.UTC)
+_EPOCH = dt.datetime(1601, 1, 1)
 
 
 def _time(data: bytes | None) -> dt.datetime | None:
+    """LAST_CHANGE holds the local wall clock, unlike other file times (seen on a real controller, research.md)."""
     if data is None or len(data) != 8 or not any(data):
         return None
     try:
-        return _EPOCH + dt.timedelta(microseconds=int.from_bytes(data, "little") // 10)
-    except OverflowError:
+        return (_EPOCH + dt.timedelta(microseconds=int.from_bytes(data, "little") // 10)).astimezone()
+    except (OverflowError, OSError, ValueError):  # outside what the system's calendar can convert
         return None
 
 
